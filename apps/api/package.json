@@ -91,7 +91,9 @@
     "class-validator": "^0.14.3",
     "dotenv": "^17.3.1",
     "joi": "^18.0.2",
+    "jsonwebtoken": "^9.0.3",
     "pg": "^8.18.0",
+    "qs": "^6.15.1",
     "reflect-metadata": "^0.1.13",
     "rxjs": "^7.8.0",
     "tslib": "^2.3.0",
@@ -99,6 +101,9 @@
   },
   "devDependencies": {
     "@nestjs/testing": "^11.0.0",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/qs": "^6.15.1",
     "ts-node": "^10.9.2"
   }
 }
