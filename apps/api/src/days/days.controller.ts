@@ -7,29 +7,27 @@ import {
   // Param,
   // Delete,
   HttpStatus,
+  Request,
+  UseGuards,
 } from '@nestjs/common';
+import type { AppRequest } from '../shared/interfaces/app-request.interface';
+import { AuthGuard } from '../auth/auth.guard';
 import { DaysService } from './days.service';
 import { CreateDayDto } from './dto/create-day.dto';
 import { ApiTags } from '@nestjs/swagger';
 // import { UpdateDayDto } from './dto/update-day.dto';
-
 @ApiTags('Days')
 @Controller('days')
+@UseGuards(AuthGuard)
 export class DaysController {
   constructor(private readonly daysService: DaysService) {}
 
-  // @Post('init')
-  // async init() {
-  //   const days = await this.daysService.ensureDays();
-  //   return {
-  //     statusCode: HttpStatus.OK,
-  //     data: { days },
-  //   };
-  // }
-
   @Post()
-  async day(@Body() data: CreateDayDto) {
-    const day = await this.daysService.day(data.amount);
+  async day(@Body() data: CreateDayDto, @Request() req: AppRequest) {
+    const day = await this.daysService.markDaysAsPaid(
+      data.amount,
+      req.user.email,
+    );
     return {
       statusCode: HttpStatus.OK,
       data: { day },
@@ -37,8 +35,8 @@ export class DaysController {
   }
 
   @Get()
-  async getAll() {
-    const days = await this.daysService.getAll();
+  async getAll(@Request() req: AppRequest) {
+    const days = await this.daysService.getAll(req.user.email);
     return {
       statusCode: HttpStatus.OK,
       data: { days },

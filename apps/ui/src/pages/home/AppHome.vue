@@ -77,14 +77,19 @@
 import type { Ref } from 'vue';
 import { computed, onMounted, ref } from 'vue';
 import { useAppStore } from '../../stores/appStore';
+import { useUserStore } from '../../stores/user';
 
 const appStore = useAppStore();
+const userStore = useUserStore();
+const isLoggedIn = userStore.isLoggedIn;
 const tab = ref('hide');
 const days = computed(() => appStore.days);
 const prompt = ref(false);
 
 onMounted(async () => {
-  await appStore.getDays();
+  if (isLoggedIn) {
+    await appStore.getDays();
+  }
 });
 
 const depositedMoney: Ref<number | null> = ref(null);
