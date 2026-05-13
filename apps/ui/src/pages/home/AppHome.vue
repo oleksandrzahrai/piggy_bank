@@ -274,6 +274,11 @@ const onSubmit = async () => {
   box-shadow: 0 10px 18px rgba(0, 0, 0, 0.12);
 }
 
+.element.has-value {
+  background: #7ed957; /* зелений */
+  color: white;
+}
+
 .element.has-value::after {
   content: '';
   position: absolute;
