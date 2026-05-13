@@ -2,7 +2,9 @@ import {
   CanActivate,
   ExecutionContext,
   Injectable,
+  Inject,
   UnauthorizedException,
+  forwardRef
 } from '@nestjs/common';
 import { Request } from 'express';
 import { JwtPayload } from './interfaces/jwt-payload.interface';
@@ -14,8 +16,11 @@ import { AppRequest } from '../shared/interfaces/app-request.interface';
 @Injectable()
 export class AuthGuard implements CanActivate {
   constructor(
-    private authService: AuthService,
-    private userService: UserService,
+     @Inject(forwardRef(() => AuthService))
+  private readonly authService: AuthService,
+
+  @Inject(forwardRef(() => UserService))
+  private readonly userService: UserService,
   ) {}
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const request: AppRequest = context.switchToHttp().getRequest();
@@ -54,18 +59,15 @@ export class AuthGuard implements CanActivate {
   }
 
   private extractTokenFromRequest(request: Request): string | undefined {
-    let accessToken = undefined;
-    if (
-      request.headers.authorization &&
-      request.headers.authorization.startsWith('Bearer')
-    ) {
-      accessToken = request.headers.authorization.split(' ')[1];
-    } else if (
-      request.signedCookies.access_token ||
-      request.cookies.access_token
-    ) {
+    let accessToken: string | undefined;
+
+    const authHeader = request.headers.authorization;
+
+    if (authHeader?.startsWith('Bearer ')) {
+      accessToken = authHeader.split(' ')[1];
+    } else {
       accessToken =
-        request.signedCookies.access_token || request.cookies.access_token;
+        request.signedCookies?.access_token || request.cookies?.access_token;
     }
 
     return accessToken;

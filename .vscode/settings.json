@@ -28,5 +28,13 @@
   "editor.rulers": [80],
   "[dotenv]": {
     "editor.defaultFormatter": "foxundermoon.shell-format"
-  }
+  },
+
+  "eslint.experimental.useFlatConfig": true,
+
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  },
+
+  "eslint.validate": ["javascript", "typescript", "vue"]
 }

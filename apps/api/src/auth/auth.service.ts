@@ -16,7 +16,6 @@ export class AuthService {
 
   public async getGoogleOauthToken(code: string): Promise<GoogleOauthToken> {
     const url = 'https://oauth2.googleapis.com/token';
-
     const options: Record<string, string> = {
       code,
       client_id: this.configService.get<string>('GOOGLE_OAUTH_CLIENT_ID'),
