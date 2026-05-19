@@ -6,7 +6,7 @@
 
         <q-toolbar-title class="toolbar-title">
           <q-avatar size="42px" class="logo-avatar">
-            <img src="../piggy-bank.png" />
+            <img src="/piggy-bank.png" />
           </q-avatar>
           <span>СКАРБНИЧКА НА МРІЮ</span>
         </q-toolbar-title>

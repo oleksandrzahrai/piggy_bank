@@ -35,7 +35,11 @@
               type="number"
               v-model="depositedMoney"
               autofocus
-              :rules="[(val) => (val && val > 0) || 'Введіть, будь ласка, число більше 0']"
+              :rules="[
+                (val) =>
+                  (Number(val) > 0 && Number.isInteger(Number(val))) ||
+                  'Введіть ціле число більше 0',
+              ]"
             />
           </q-card-section>
 
@@ -46,11 +50,14 @@
         </q-form>
       </q-card>
     </q-dialog>
+
     <q-dialog v-model="confirmDialog">
       <q-card class="dialog-card">
         <q-card-section>
-          Будуть використані дні:
-          {{ distributedValue.join(', ') }}
+          <div>Будуть використані дні:</div>
+          <div class="distributed-days">
+            {{ distributedValue.join(', ') }}
+          </div>
         </q-card-section>
         <q-card-actions>
           <q-btn flat label="Відміна" v-close-popup />
@@ -227,6 +234,13 @@ const onSubmit = async () => {
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
   background: white;
   color: #532997;
+}
+
+.distributed-days {
+  margin-top: 10px;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
 }
 
 .windowContent {
